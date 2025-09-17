@@ -1,0 +1,104 @@
+{% extends "layout.html" %}
+{% block title %}Transport Manager{% endblock %}
+{% block page %}Transport Manager{% endblock %}
+
+{{ super() }}
+
+{% block content %}
+<div class="row">
+  <div class="col s12 m10 offset-m1">
+    <h5>Quick Transport GUI</h5>
+    <p>Use the controls below to create residents, drivers, drives and stop requests. Select items from dropdowns to inspect schedules and inboxes.</p>
+
+    <div class="card">
+      <div class="card-content">
+        <div class="row">
+          <div class="input-field col s6">
+            <input id="new-resident-name" type="text">
+            <label for="new-resident-name">Resident name</label>
+            <button id="btn-create-resident" class="btn purple" style="margin-top:10px;">Create Resident</button>
+          </div>
+
+          <div class="input-field col s6">
+            <input id="new-driver-status" type="text" placeholder="active">
+            <label for="new-driver-status">Driver status</label>
+            <button id="btn-create-driver" class="btn purple" style="margin-top:10px;">Create Driver</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="input-field col s4">
+            <select id="select-driver">
+              <option value="" disabled selected>Choose driver</option>
+            </select>
+            <label>Driver</label>
+            <button id="btn-show-schedule" class="btn purple" style="margin-top:10px;">Show Schedule</button>
+          </div>
+
+          <div class="input-field col s4">
+            <select id="select-resident">
+              <option value="" disabled selected>Choose resident</option>
+            </select>
+            <label>Resident</label>
+            <button id="btn-show-inbox" class="btn purple" style="margin-top:10px;">Show Inbox</button>
+          </div>
+
+          <div class="input-field col s4">
+            <select id="select-drive">
+              <option value="" disabled selected>Choose drive</option>
+            </select>
+            <label>Drive</label>
+            <button id="btn-create-stop" class="btn purple" style="margin-top:10px;">Create Stop</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="input-field col s6">
+            <input id="new-drive-location" type="text" placeholder="Depot">
+            <label for="new-drive-location">Drive location</label>
+            <button id="btn-create-drive" class="btn purple" style="margin-top:10px;">Create Drive</button>
+          </div>
+
+          <div class="input-field col s6">
+            <input id="new-stop-street" type="text" placeholder="Optional street override">
+            <label for="new-stop-street">Stop street (optional)</label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="card-content">
+        <h6>Output</h6>
+        <div id="output" style="white-space:pre-wrap; font-family:monospace; max-height:240px; overflow:auto;"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="card-content">
+        <h6>Driver Schedule</h6>
+        <table class="striped">
+          <thead><tr><th>Drive ID</th><th>Datetime</th><th>Stops</th></tr></thead>
+          <tbody id="table-schedule"></tbody>
+        </table>
+
+        <h6 style="margin-top:16px;">Resident Inbox</h6>
+        <table class="striped">
+          <thead><tr><th>Stop ID</th><th>Street</th><th>Drive ID</th><th>Created At</th></tr></thead>
+          <tbody id="table-inbox"></tbody>
+        </table>
+
+        <h6 style="margin-top:16px;">All Data</h6>
+        <table class="striped">
+          <thead><tr><th>Type</th><th>Data</th></tr></thead>
+          <tbody id="table-all"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='transport.js') }}"></script>
+{% endblock %}
