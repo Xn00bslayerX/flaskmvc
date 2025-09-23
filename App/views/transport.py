@@ -9,6 +9,8 @@ from App.controllers import (
     get_resident_inbox
 )
 from App.controllers.admin import list_all_data
+from App.models import Drive
+from App.database import db
 
 transport_views = Blueprint('transport_views', __name__, template_folder='../templates')
 
@@ -85,3 +87,23 @@ def api_resident_inbox():
 def api_list_all():
     data = list_all_data()
     return jsonify(data)
+
+@transport_views.route('/api/transport/update-drive', methods=['POST'])
+def api_update_drive():
+    payload = request.get_json() or {}
+    drive_id = payload.get('id')
+    dt = payload.get('datetime')
+    location = payload.get('location')
+    drive = db.session.get(Drive, int(drive_id)) if drive_id else None
+    if not drive:
+        return jsonify({'error': 'Drive not found'}), 404
+    if dt:
+        from datetime import datetime as dtmod
+        try:
+            drive.datetime = dtmod.fromisoformat(dt)
+        except Exception:
+            return jsonify({'error': 'Invalid datetime format'}), 400
+    if location is not None:
+        drive.current_location = location
+    db.session.commit()
+    return jsonify({'id': drive.id, 'datetime': str(drive.datetime), 'current_location': drive.current_location})
